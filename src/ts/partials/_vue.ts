@@ -160,6 +160,7 @@ interface CardAppMethods {
   answerSpecialDay(optIn: boolean): void;
   showPicker(): boolean;
   showNameForm(): boolean;
+  specialDayNextStep(): string;
   openSquare(square: CardSquare, event?: Event): void;
   closeSquare(afterClose?: () => void): void;
   onBackdropClick(event: MouseEvent): void;
@@ -397,6 +398,13 @@ const cardAppOptions: {
       if (this.specialDayOptIn === null) return false;
       return !(this.specialDayOptIn && this.specialDay.bespokeSlugs);
     },
+    // Spoken only: says what just appeared below the question.
+    specialDayNextStep(): string {
+      if (!this.specialDay || this.specialDayOptIn === null) return "";
+      return this.showPicker()
+        ? "Pick your name below."
+        : "Type your name below.";
+    },
     isMarked(squareId: string): boolean {
       return Boolean(this.marks[squareId]);
     },
@@ -614,7 +622,7 @@ const cardAppOptions: {
           return;
         }
 
-        this.bingoAnnouncement = "Checking for a bingo…";
+        this.bingoAnnouncement = "Checking for a bingo… Your card is paused.";
         await waitFor(BINGO_CHECK_MS);
 
         for (const [index, line] of lines.entries()) {
@@ -630,7 +638,7 @@ const cardAppOptions: {
 
         this.celebrationVisible = true;
         this.startFairBurst();
-        this.bingoAnnouncement = this.celebrationMessage;
+        this.bingoAnnouncement = `${this.celebrationMessage} Your card is paused until you continue.`;
         // The squares are off until this is dismissed, so take the player to the one control that works.
         await nextTick();
         this.$refs.celebration?.focus({ preventScroll: true });
@@ -727,6 +735,15 @@ const cardAppOptions: {
       ).bingos;
       if (storage) saveBingos(this.resolved.slug, this.bingos, storage);
     }
+
+    // Listens on the page, not the celebration button, so Escape works wherever focus is. An open dialog keeps its own Escape.
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !this.celebrationVisible) return;
+      if (document.querySelector("dialog[open]")) return;
+
+      event.preventDefault();
+      this.dismissCelebration();
+    });
 
     document.documentElement.dataset.appReady = "true";
   },

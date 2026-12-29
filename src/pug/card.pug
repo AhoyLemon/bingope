@@ -155,7 +155,6 @@ html(lang="en")
               v-if="celebrationVisible"
               ref="celebration"
               @click="dismissCelebration"
-              @keydown.esc.prevent="dismissCelebration"
               type="button"
             )
               span.bingo-celebration__message {{ celebrationMessage }}

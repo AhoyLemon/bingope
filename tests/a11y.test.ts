@@ -43,6 +43,8 @@ test("the bingo celebration turns the squares off out loud and takes focus", () 
   expect(cardTemplate).toContain('ref="celebration"');
   expect(vueSource).toContain("this.$refs.celebration?.focus(");
   expect(vueSource).toContain("markOrigin?.focus(");
+  expect(vueSource).toContain("Your card is paused until you continue.");
+  expect(vueSource).toContain('document.addEventListener("keydown"');
 });
 
 test("the mark button's label and focus ring are readable on its blue", () => {

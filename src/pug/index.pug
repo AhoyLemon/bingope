@@ -52,6 +52,9 @@ html(lang="en")
               v-on:click="answerSpecialDay(true)"
             ) Yes
 
+        //- v-text keeps this empty in the static HTML, so a no-JS visit never sees it.
+        p.entry-special-day-status(role="status" v-text="specialDayNextStep()")
+
         div.entry-special-day--picker(
           style="display:none"
           v-bind:style="{ display: showPicker() ? 'block' : 'none' }"

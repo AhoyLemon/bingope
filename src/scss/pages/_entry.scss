@@ -243,6 +243,10 @@ $paper-texture: url("../svg/paper-texture.svg");
   }
 }
 
+.entry-special-day-status {
+  @include mix.visually-hidden;
+}
+
 .entry-special-day--picker {
   display: grid;
   gap: 0.7rem;
