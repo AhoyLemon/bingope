@@ -41,6 +41,7 @@ $paper-texture: url("../svg/paper-texture.svg");
 }
 
 .entry-wordmark {
+  display: block;
   width: min(100%, 26rem);
   height: auto;
   margin-inline: auto;
@@ -53,9 +54,13 @@ $paper-texture: url("../svg/paper-texture.svg");
   }
 }
 
+.entry-heading {
+  margin: 0;
+}
+
 .entry-tagline {
   margin: 0;
-  color: vars.$green;
+  color: vars.$green-strong;
   font-family: vars.$ticket-serif;
   font-size: 0.9375rem;
   font-weight: vars.$bold;
@@ -87,7 +92,7 @@ $paper-texture: url("../svg/paper-texture.svg");
     font-size: 1.125rem;
 
     &:focus-visible {
-      outline: 0.22rem solid vars.$focus;
+      outline: 0.22rem solid vars.$focus-ring;
       outline-offset: 0.2rem;
     }
   }
@@ -129,7 +134,7 @@ $paper-texture: url("../svg/paper-texture.svg");
     }
 
     &:focus-visible {
-      outline: 0.22rem solid vars.$focus;
+      outline: 0.22rem solid vars.$focus-ring;
       outline-offset: 0.2rem;
     }
   }
@@ -206,7 +211,7 @@ $paper-texture: url("../svg/paper-texture.svg");
     padding: 0.4em 0.6em;
     border: 0;
     background: transparent;
-    color: vars.$green;
+    color: vars.$green-strong;
     font: inherit;
     font-size: 0.9rem;
     font-weight: vars.$bold;
@@ -219,8 +224,13 @@ $paper-texture: url("../svg/paper-texture.svg");
     }
 
     &:focus-visible {
-      outline: 0.22rem solid vars.$focus;
+      outline: 0.22rem solid vars.$focus-ring;
       outline-offset: -0.22rem;
+    }
+
+    // The active side is filled navy, so the ring flips to stay visible.
+    &.is-active:focus-visible {
+      outline-color: vars.$focus-ring-on-navy;
     }
   }
 
@@ -233,6 +243,10 @@ $paper-texture: url("../svg/paper-texture.svg");
   }
 }
 
+.entry-special-day-status {
+  @include mix.visually-hidden;
+}
+
 .entry-special-day--picker {
   display: grid;
   gap: 0.7rem;
@@ -240,7 +254,7 @@ $paper-texture: url("../svg/paper-texture.svg");
   text-align: left;
 
   .entry-special-day__question {
-    color: vars.$green;
+    color: vars.$green-strong;
   }
 
   .button-holder {
@@ -255,7 +269,7 @@ $paper-texture: url("../svg/paper-texture.svg");
     border: 0.14rem solid vars.$green;
     border-radius: 0.4rem;
     background: transparent;
-    color: vars.$green;
+    color: vars.$green-strong;
     font: inherit;
     font-size: 1.1rem;
     font-weight: vars.$bold;
@@ -273,7 +287,7 @@ $paper-texture: url("../svg/paper-texture.svg");
     }
 
     &:focus-visible {
-      outline: 0.22rem solid vars.$focus;
+      outline: 0.22rem solid vars.$focus-ring;
       outline-offset: 0.2rem;
     }
   }
@@ -284,13 +298,13 @@ $paper-texture: url("../svg/paper-texture.svg");
   text-align: center;
 
   a {
-    color: vars.$green;
+    color: vars.$green-strong;
     font-family: vars.$ticket-serif;
     font-weight: vars.$bold;
     text-decoration: underline;
 
     &:focus-visible {
-      outline: 0.22rem solid vars.$focus;
+      outline: 0.22rem solid vars.$focus-ring;
       outline-offset: 0.2rem;
     }
   }

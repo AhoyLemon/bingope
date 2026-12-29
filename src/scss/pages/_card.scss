@@ -1,4 +1,5 @@
 @use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mix;
 
 $paper-texture: url("../svg/paper-texture.svg");
 
@@ -362,13 +363,7 @@ $paper-texture: url("../svg/paper-texture.svg");
 }
 
 .bingo-board__announcement {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+  @include mix.visually-hidden;
 }
 
 .bingo-celebration {
@@ -412,6 +407,16 @@ $paper-texture: url("../svg/paper-texture.svg");
   text-wrap: balance;
   rotate: -1deg;
   animation: bingo-celebration-breathe 1.8s ease-in-out 420ms infinite;
+}
+
+.bingo-celebration__hint {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: clamp(1rem, 4.2dvw, 1.2rem);
+  font-weight: vars.$bold;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-decoration: underline;
 }
 
 .bingo-celebration__burst {
@@ -556,6 +561,10 @@ $paper-texture: url("../svg/paper-texture.svg");
       80% 80%,
       11rem 11rem;
     color: vars.$green;
+
+    &.marked {
+      color: vars.$ink;
+    }
 
     .bingo-square__text {
       font-size: clamp(1rem, 6dvw, 1.45rem);

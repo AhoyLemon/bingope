@@ -31,20 +31,20 @@
   }
 
   .footnote {
-    font-weight: 300;
-    font-size: 75%;
+    font-weight: vars.$medium;
+    font-size: 0.9rem;
   }
 }
 
 .help-play {
   display: block;
-  color: vars.$blue;
+  color: vars.$navy;
   font-size: 285%;
-  text-decoration: none;
+  text-decoration: underline;
 
   &:hover,
   &:focus-visible {
-    text-decoration: underline;
+    text-decoration-thickness: 0.12em;
   }
 
   &:active {
