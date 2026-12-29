@@ -182,6 +182,7 @@ interface CardAppInstance extends CardAppData, CardAppMethods {
     markDialog?: HTMLDialogElement;
     nameDialog?: HTMLDialogElement;
     bingoGrid?: HTMLElement;
+    celebration?: HTMLButtonElement;
   };
 }
 
@@ -626,6 +627,9 @@ const cardAppOptions: {
         this.celebrationVisible = true;
         this.startFairBurst();
         this.bingoAnnouncement = this.celebrationMessage;
+        // The squares are off until this is dismissed, so take the player to the one control that works.
+        await nextTick();
+        this.$refs.celebration?.focus({ preventScroll: true });
       })();
     },
     prepareCelebration(lines: BingoLine[]): void {
@@ -693,6 +697,7 @@ const cardAppOptions: {
     dismissCelebration(): void {
       if (!this.celebrationVisible) return;
 
+      const hadFocus = document.activeElement === this.$refs.celebration;
       this.celebrationVisible = false;
       this.pendingBingoLineIds = [];
       this.revealingBingoLineIds = [];
@@ -700,6 +705,11 @@ const cardAppOptions: {
       this.stopFairBurst();
       this.bingoAnnouncement = "";
       this.celebrating = false;
+
+      // The button is about to vanish, which would drop focus to the top of the page.
+      if (hadFocus) {
+        nextTick(() => markOrigin?.focus({ preventScroll: true }));
+      }
     },
   },
   mounted() {

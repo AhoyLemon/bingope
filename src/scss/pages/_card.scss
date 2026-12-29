@@ -361,7 +361,8 @@ $paper-texture: url("../svg/paper-texture.svg");
   }
 }
 
-.bingo-board__announcement {
+.bingo-board__announcement,
+.bingo-celebration__hint {
   position: absolute;
   width: 1px;
   height: 1px;

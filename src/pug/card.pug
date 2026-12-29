@@ -43,10 +43,7 @@ html(lang="en")
 
           section.bingo-board(aria-label="Bingo card")
             p.bingo-board__announcement(aria-live="polite" aria-atomic="true") {{ bingoAnnouncement }}
-            .bingo-grid(
-              ref="bingoGrid"
-              :aria-busy="celebrating ? 'true' : undefined"
-            )
+            .bingo-grid(ref="bingoGrid")
               svg.bingo-lines(viewBox="0 0 500 500" preserveAspectRatio="none" aria-hidden="true")
                 defs
                   linearGradient#bingo-sharpie-red(x1="0%" y1="8%" x2="100%" y2="92%")
@@ -68,6 +65,7 @@ html(lang="en")
                 :class="squareClasses(square, squareIndex)"
                 :aria-pressed="isMarked(square.id)"
                 :aria-label="square.label + (isMarked(square.id) ? ', marked' : ', unmarked')"
+                :aria-disabled="celebrating ? 'true' : undefined"
                 @click="openSquare(square, $event)"
                 type="button"
               )
@@ -155,13 +153,16 @@ html(lang="en")
 
             button.bingo-celebration(
               v-if="celebrationVisible"
+              ref="celebration"
               @click="dismissCelebration"
               @keydown.esc.prevent="dismissCelebration"
-              aria-label="Continue playing"
               type="button"
             )
               span.bingo-celebration__message {{ celebrationMessage }}
-              span.bingo-celebration__burst
+              |
+              |
+              span.bingo-celebration__hint Continue playing
+              span.bingo-celebration__burst(aria-hidden="true")
                 span(
                   v-for="piece in fairBurst"
                   :key="piece.id"

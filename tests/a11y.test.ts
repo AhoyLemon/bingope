@@ -5,6 +5,8 @@ import path from "path";
 const read = (file: string) =>
   fs.readFileSync(path.join(import.meta.dir, "../src", file), "utf8");
 
+const cardTemplate = read("pug/card.pug");
+const vueSource = read("ts/partials/_vue.ts");
 const variables = read("scss/abstracts/_variables.scss");
 
 /** A color variable's hex value, following one variable pointing at another. */
@@ -34,4 +36,11 @@ test("the focus ring shows up on everything it lands on", () => {
   expect(contrast("focus-ring", "page-paper")).toBeGreaterThanOrEqual(3);
   expect(contrast("focus-ring", "paper")).toBeGreaterThanOrEqual(3);
   expect(contrast("focus-ring-on-navy", "navy")).toBeGreaterThanOrEqual(3);
+});
+
+test("the bingo celebration turns the squares off out loud and takes focus", () => {
+  expect(cardTemplate).toContain(":aria-disabled=\"celebrating ? 'true'");
+  expect(cardTemplate).toContain('ref="celebration"');
+  expect(vueSource).toContain("this.$refs.celebration?.focus(");
+  expect(vueSource).toContain("markOrigin?.focus(");
 });
