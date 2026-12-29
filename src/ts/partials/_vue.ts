@@ -9,6 +9,7 @@
 // Vue is loaded from the CDN in the HTML.
 declare const Vue: any;
 
+import { createSkippableWait } from "./_skippableWait.js";
 import { CENTER_INDEX, normalizeName, resolveCard } from "./_deal.js";
 import { clearStorageIfVersionChanged } from "./_clearStorage.js";
 import {
@@ -71,6 +72,7 @@ const FAIR_STAR_COLORS = [
 ];
 // Guards a double-tap from re-triggering the mark while the modal is exiting.
 let dismissing = false;
+const reveal = createSkippableWait();
 let fairStarId = 0;
 let fairStarTimer: number | null = null;
 
@@ -444,7 +446,11 @@ const cardAppOptions: {
       };
     },
     openSquare(square: CardSquare, event?: Event): void {
-      if (this.celebrating) return;
+      if (this.celebrating) {
+        // The squares are off, but a tap on the card means the player is ready to move on.
+        reveal.skip();
+        return;
+      }
 
       markOrigin = (event?.currentTarget as HTMLElement) ?? null;
       this.selectedSquare = square;
@@ -597,6 +603,7 @@ const cardAppOptions: {
               this.pendingBingoLineIds = reconciled.newlyCompleted.map(
                 (line) => line.id,
               );
+              reveal.reset();
               this.celebrating = true;
               window.setTimeout(() => {
                 this.playBingoReveal(reconciled.newlyCompleted);
@@ -622,8 +629,9 @@ const cardAppOptions: {
           return;
         }
 
-        this.bingoAnnouncement = "Checking for a bingo… Your card is paused.";
-        await waitFor(BINGO_CHECK_MS);
+        this.bingoAnnouncement =
+          "Checking for a bingo… Your card is paused. Press Escape to skip ahead.";
+        await reveal.wait(BINGO_CHECK_MS);
 
         for (const [index, line] of lines.entries()) {
           this.pendingBingoLineIds = this.pendingBingoLineIds.filter(
@@ -631,11 +639,14 @@ const cardAppOptions: {
           );
           this.revealingBingoLineIds = [...this.revealingBingoLineIds, line.id];
           await nextTick();
-          await waitFor(BINGO_LINE_MS);
+          await reveal.wait(BINGO_LINE_MS);
 
-          if (index < lines.length - 1) await waitFor(BINGO_LINE_GAP_MS);
+          if (index < lines.length - 1) await reveal.wait(BINGO_LINE_GAP_MS);
         }
 
+        // Every line has had its turn or been skipped, so show them all fully drawn.
+        this.pendingBingoLineIds = [];
+        this.revealingBingoLineIds = [];
         this.celebrationVisible = true;
         this.startFairBurst();
         this.bingoAnnouncement = `${this.celebrationMessage} Your card is paused until you continue.`;
@@ -738,11 +749,13 @@ const cardAppOptions: {
 
     // Listens on the page, not the celebration button, so Escape works wherever focus is. An open dialog keeps its own Escape.
     document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || !this.celebrationVisible) return;
+      // Holding Escape down must not skip the reveal and then dismiss the sign too.
+      if (event.key !== "Escape" || event.repeat || !this.celebrating) return;
       if (document.querySelector("dialog[open]")) return;
 
       event.preventDefault();
-      this.dismissCelebration();
+      if (this.celebrationVisible) this.dismissCelebration();
+      else reveal.skip();
     });
 
     document.documentElement.dataset.appReady = "true";

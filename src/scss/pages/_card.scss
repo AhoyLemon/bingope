@@ -362,8 +362,7 @@ $paper-texture: url("../svg/paper-texture.svg");
   }
 }
 
-.bingo-board__announcement,
-.bingo-celebration__hint {
+.bingo-board__announcement {
   @include mix.visually-hidden;
 }
 
@@ -408,6 +407,16 @@ $paper-texture: url("../svg/paper-texture.svg");
   text-wrap: balance;
   rotate: -1deg;
   animation: bingo-celebration-breathe 1.8s ease-in-out 420ms infinite;
+}
+
+.bingo-celebration__hint {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: clamp(1rem, 4.2dvw, 1.2rem);
+  font-weight: vars.$bold;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-decoration: underline;
 }
 
 .bingo-celebration__burst {
