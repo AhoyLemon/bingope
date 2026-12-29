@@ -44,3 +44,7 @@ test("the bingo celebration turns the squares off out loud and takes focus", () 
   expect(vueSource).toContain("this.$refs.celebration?.focus(");
   expect(vueSource).toContain("markOrigin?.focus(");
 });
+
+test("the mark button's label and focus ring are readable on its blue", () => {
+  expect(contrast("navy", "blue")).toBeGreaterThanOrEqual(4.5);
+});
