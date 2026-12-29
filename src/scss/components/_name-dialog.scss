@@ -62,7 +62,7 @@ $paper-texture: url("../svg/paper-texture.svg");
     font-size: 1.125rem;
 
     &:focus-visible {
-      outline: 0.22rem solid vars.$focus;
+      outline: 0.22rem solid vars.$focus-ring;
       outline-offset: 0.2rem;
     }
   }
@@ -106,7 +106,7 @@ $paper-texture: url("../svg/paper-texture.svg");
   }
 
   &:focus-visible {
-    outline: 0.22rem solid vars.$focus;
+    outline: 0.22rem solid vars.$focus-ring;
     outline-offset: 0.2rem;
   }
 }
