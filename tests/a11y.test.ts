@@ -40,7 +40,6 @@ test("the focus ring shows up on everything it lands on", () => {
 
 test("the bingo celebration turns the squares off out loud and takes focus", () => {
   expect(cardTemplate).toContain(":aria-disabled=\"celebrating ? 'true'");
-  expect(cardTemplate).toContain("'is-shown': revealingBingo");
   expect(cardTemplate).toContain('ref="celebration"');
   expect(vueSource).toContain("this.$refs.celebration?.focus(");
   expect(vueSource).toContain("markOrigin?.focus(");

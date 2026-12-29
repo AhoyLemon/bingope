@@ -363,28 +363,7 @@ $paper-texture: url("../svg/paper-texture.svg");
 }
 
 .bingo-board__announcement {
-  &:not(.is-shown) {
-    @include mix.visually-hidden;
-  }
-
-  // Taps pass through to the squares, because tapping one is how you skip.
-  &.is-shown {
-    position: absolute;
-    z-index: 3;
-    inset: auto 0.4rem 0.4rem;
-    width: fit-content;
-    margin: 0 auto;
-    padding: 0.4rem 0.7rem;
-    border: 0.12rem solid vars.$navy;
-    background: vars.$paper;
-    color: vars.$navy;
-    font-size: 1rem;
-    font-weight: vars.$bold;
-    line-height: 1.25;
-    text-align: center;
-    text-wrap: balance;
-    pointer-events: none;
-  }
+  @include mix.visually-hidden;
 }
 
 .bingo-celebration {

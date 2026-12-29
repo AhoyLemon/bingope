@@ -42,11 +42,7 @@ html(lang="en")
                         span ★
 
           section.bingo-board(aria-label="Bingo card")
-            p.bingo-board__announcement(
-              :class="{ 'is-shown': revealingBingo }"
-              aria-live="polite"
-              aria-atomic="true"
-            ) {{ bingoAnnouncement }}
+            p.bingo-board__announcement(aria-live="polite" aria-atomic="true") {{ bingoAnnouncement }}
             .bingo-grid(ref="bingoGrid")
               svg.bingo-lines(viewBox="0 0 500 500" preserveAspectRatio="none" aria-hidden="true")
                 defs
