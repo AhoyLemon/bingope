@@ -134,6 +134,7 @@ interface CardAppData {
   pendingBingoLineIds: string[];
   revealingBingoLineIds: string[];
   celebrating: boolean;
+  revealingBingo: boolean;
   celebrationVisible: boolean;
   celebrationMessage: string;
   bingoAnnouncement: string;
@@ -370,6 +371,7 @@ const cardAppOptions: {
       pendingBingoLineIds: [],
       revealingBingoLineIds: [],
       celebrating: false,
+      revealingBingo: false,
       celebrationVisible: false,
       celebrationMessage: "",
       bingoAnnouncement: "",
@@ -629,8 +631,9 @@ const cardAppOptions: {
           return;
         }
 
+        this.revealingBingo = true;
         this.bingoAnnouncement =
-          "Checking for a bingo… Your card is paused. Press Escape to skip ahead.";
+          "Your card is paused. Tap a square or press Escape to skip ahead.";
         await reveal.wait(BINGO_CHECK_MS);
 
         for (const [index, line] of lines.entries()) {
@@ -647,6 +650,7 @@ const cardAppOptions: {
         // Every line has had its turn or been skipped, so show them all fully drawn.
         this.pendingBingoLineIds = [];
         this.revealingBingoLineIds = [];
+        this.revealingBingo = false;
         this.celebrationVisible = true;
         this.startFairBurst();
         this.bingoAnnouncement = `${this.celebrationMessage} Your card is paused until you continue.`;
