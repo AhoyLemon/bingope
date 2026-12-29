@@ -41,6 +41,7 @@ $paper-texture: url("../svg/paper-texture.svg");
 }
 
 .entry-wordmark {
+  display: block;
   width: min(100%, 26rem);
   height: auto;
   margin-inline: auto;
