@@ -48,3 +48,8 @@ test("the bingo celebration turns the squares off out loud and takes focus", () 
 test("the mark button's label and focus ring are readable on its blue", () => {
   expect(contrast("navy", "blue")).toBeGreaterThanOrEqual(4.5);
 });
+
+test("small green text and the play link are readable on the page", () => {
+  expect(contrast("green-strong", "page-paper")).toBeGreaterThanOrEqual(4.5);
+  expect(contrast("navy", "page-paper")).toBeGreaterThanOrEqual(4.5);
+});

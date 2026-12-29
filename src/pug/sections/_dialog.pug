@@ -29,6 +29,5 @@ dialog.bingo-dialog(
             button.bingo-dialog__mark(
               @click="toggleSelectedSquare"
               :class="{ 'is-undo': isMarked(selectedSquare.id) }"
-              :aria-pressed="isMarked(selectedSquare.id)"
               type="button"
             ) {{ modalActionText(selectedSquare.type, isMarked(selectedSquare.id)) }}

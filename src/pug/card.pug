@@ -63,7 +63,7 @@ html(lang="en")
                 v-for="(square, squareIndex) in cardSquares"
                 :key="square.id"
                 :class="squareClasses(square, squareIndex)"
-                :aria-pressed="isMarked(square.id)"
+                aria-haspopup="dialog"
                 :aria-label="square.label + (isMarked(square.id) ? ', marked' : ', unmarked')"
                 :aria-disabled="celebrating ? 'true' : undefined"
                 @click="openSquare(square, $event)"
@@ -174,7 +174,7 @@ html(lang="en")
           include sections/_nameDialog.pug
 
         template(v-else)
-          h2 No card yet
+          h1 No card yet
           p Head back and pick a name to get your Card.
           a.back-link(href="../?new") Go to the homepage
 

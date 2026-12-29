@@ -558,6 +558,10 @@ $paper-texture: url("../svg/paper-texture.svg");
       11rem 11rem;
     color: vars.$green;
 
+    &.marked {
+      color: vars.$ink;
+    }
+
     .bingo-square__text {
       font-size: clamp(1rem, 6dvw, 1.45rem);
       font-weight: 360;

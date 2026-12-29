@@ -55,6 +55,7 @@ const STAMP_MS = 320;
 const BINGO_CHECK_MS = 300;
 const BINGO_LINE_MS = 1_500;
 const BINGO_LINE_GAP_MS = 180;
+const REANNOUNCE_MS = 100;
 const FAIR_STAR_MAX = 80;
 // 35% calmer than the lively stream: still festive, with breathing room.
 const FAIR_STAR_MIN_DELAY_MS = 280;
@@ -605,6 +606,9 @@ const cardAppOptions: {
 
         if (prefersReducedMotion()) {
           this.pendingBingoLineIds = [];
+          // Two bingos can share the same words, and a live region only speaks when its text changes.
+          this.bingoAnnouncement = "";
+          await waitFor(REANNOUNCE_MS);
           this.bingoAnnouncement = this.celebrationMessage;
           this.celebrating = false;
           return;

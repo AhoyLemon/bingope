@@ -53,9 +53,13 @@ $paper-texture: url("../svg/paper-texture.svg");
   }
 }
 
+.entry-heading {
+  margin: 0;
+}
+
 .entry-tagline {
   margin: 0;
-  color: vars.$green;
+  color: vars.$green-strong;
   font-family: vars.$ticket-serif;
   font-size: 0.9375rem;
   font-weight: vars.$bold;
@@ -206,7 +210,7 @@ $paper-texture: url("../svg/paper-texture.svg");
     padding: 0.4em 0.6em;
     border: 0;
     background: transparent;
-    color: vars.$green;
+    color: vars.$green-strong;
     font: inherit;
     font-size: 0.9rem;
     font-weight: vars.$bold;
@@ -245,7 +249,7 @@ $paper-texture: url("../svg/paper-texture.svg");
   text-align: left;
 
   .entry-special-day__question {
-    color: vars.$green;
+    color: vars.$green-strong;
   }
 
   .button-holder {
@@ -260,7 +264,7 @@ $paper-texture: url("../svg/paper-texture.svg");
     border: 0.14rem solid vars.$green;
     border-radius: 0.4rem;
     background: transparent;
-    color: vars.$green;
+    color: vars.$green-strong;
     font: inherit;
     font-size: 1.1rem;
     font-weight: vars.$bold;
@@ -289,7 +293,7 @@ $paper-texture: url("../svg/paper-texture.svg");
   text-align: center;
 
   a {
-    color: vars.$green;
+    color: vars.$green-strong;
     font-family: vars.$ticket-serif;
     font-weight: vars.$bold;
     text-decoration: underline;
